@@ -134,49 +134,34 @@ function updateLoaderUI(percent) {
 
 function preloadFrames() {
   resizeCanvas();
-
-  for (let i = 1; i <= TOTAL_FRAMES; i++) {
-    const img = new Image();
-    const frameNum = String(i).padStart(3, '0');
-    img.src = `${FRAME_DIR}/ezgif-frame-${frameNum}.jpg`;
-
-    img.onload = () => {
-      loadedCount++;
-      const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
-      updateLoaderUI(percent);
-
-      if (i === 1) {
-        render();
-      }
-
-      if (loadedCount === TOTAL_FRAMES) {
-        onPreloadComplete();
-      }
-    };
-
-    img.onerror = () => {
-      loadedCount++;
-      const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
-      updateLoaderUI(percent);
-      if (loadedCount === TOTAL_FRAMES) {
-        onPreloadComplete();
-      }
-    };
-
-    frames.push(img);
-  }
-}
-
-function onPreloadComplete() {
-  updateLoaderUI(100);
-  setTimeout(() => {
-    if (loader) {
-      loader.classList.add('hidden');
-    }
+  let nextFrame = 0;
+  let initialReady = false;
+  const reveal = () => {
+    if (initialReady) return;
+    initialReady = true;
+    if (loader) loader.classList.add('hidden');
     updateTargetFrame();
-    currentFrameIndex = targetFrameIndex;
     render();
-  }, 250);
+  };
+  // Prioritize the portrait and load the remainder in small parallel batches.
+  function loadNext() {
+    if (nextFrame >= TOTAL_FRAMES) return;
+    const index = nextFrame++;
+    const img = new Image();
+    frames[index] = img;
+    const done = () => {
+      loadedCount++;
+      updateLoaderUI(Math.floor(loadedCount / TOTAL_FRAMES * 100));
+      if (index === 0) { drawFrame(img); reveal(); }
+      if (Math.round(currentFrameIndex) === index) render();
+      loadNext();
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = `${FRAME_DIR}/ezgif-frame-${String(index + 1).padStart(3,'0')}.jpg`;
+  }
+  for (let i = 0; i < 6; i++) loadNext();
+  setTimeout(reveal, 1800);
 }
 
 preloadFrames();

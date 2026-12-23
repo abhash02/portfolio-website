@@ -3394,3 +3394,100 @@ html.has-custom-cursor [role="button"] {
 
 
 
+
+/* Recruiter-focused hero: approved design, original portrait and animation. */
+#home.hero-section {
+  max-width: none;
+  padding-inline: clamp(24px, 4.4vw, 68px);
+  padding-top: clamp(120px, 17vh, 180px);
+}
+#home .hero-main-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  align-items: start;
+  gap: 0;
+  margin-bottom: 0;
+}
+#home .hero-left { width: fit-content; max-width: 100%; }
+#home .hero-title {
+  font-size: clamp(3rem, 5.65vw, 5.5rem);
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+#home .hero-subtitle { margin-bottom: 14px; }
+.hero-role-line {
+  margin: 8px 0 16px;
+  font-size: clamp(1.05rem, 1.65vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+.hero-role-line span { margin: 0 .2em; }
+.hero-experience {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50px;
+  background: rgba(132,53,58,.28);
+  padding: 7px 15px;
+  font-size: clamp(.85rem, 1.12vw, 1.1rem);
+  font-weight: 600;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 17px;
+}
+.hero-download, .hero-projects {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: clamp(.9rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 13px clamp(15px, 1.9vw, 29px);
+  transition: background .2s ease, transform .2s ease;
+}
+.hero-download { background: #ff5122; border: 2px solid #ff5122; box-shadow: 0 5px 20px rgba(255,81,34,.22); }
+.hero-download:hover { background: #ff6b40; transform: translateY(-2px); }
+.hero-projects { background: rgba(28,5,20,.27); border: 2px solid rgba(255,255,255,.93); }
+.hero-projects:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+.hero-download:focus-visible, .hero-projects:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.hero-availability { display: flex; align-items: center; gap: 10px; font-size: clamp(.95rem,1.3vw,1.2rem); font-weight: 500; }
+.availability-dot { width: 12px; height: 12px; border-radius: 50%; background: #66c44d; box-shadow: 0 0 11px rgba(102,196,77,.5); flex-shrink: 0; }
+#home .hero-right { padding-top: clamp(36px, 5vh, 60px); max-width: none; width: 100%; }
+#home .hero-quote { font-size: clamp(1.35rem, 2.05vw, 2.05rem); line-height: 1.35; margin-bottom: 20px; text-wrap: balance; }
+#home .hero-subtext { font-size: clamp(1rem, 1.32vw, 1.25rem); line-height: 1.55; }
+#home .hero-services { margin-top: 22px; padding-block: clamp(18px, 2.4vw, 30px); background: rgba(24,8,23,.36); border-color: rgba(255,255,255,.22); }
+#home .service-name { font-size: clamp(.95rem,1.3vw,1.2rem); }
+#canvas-container { background: #190819 url('/ezgif-49a8d832d7852ae3-jpg/ezgif-frame-001.jpg') center center / cover no-repeat; }
+@media (min-width: 1025px) and (max-width: 1200px) {
+  #home .hero-actions { gap: 8px; }
+  #home .hero-download, #home .hero-projects { padding-inline: 13px; }
+}
+@media (max-width: 1024px) {
+  #home .hero-main-grid { grid-template-columns: 1fr; gap: 28px; }
+  #home .hero-right { padding-top: 0; max-width: 42rem; margin-left: 0; }
+  #home .hero-left { background: linear-gradient(90deg, rgba(18,5,15,.55), transparent); }
+  #home .hero-services { margin-top: 30px; }
+}
+@media (max-width: 768px) {
+  #home.hero-section { width: 100%; max-width: none; min-height: 100svh; padding: 125px 5% 40px; }
+  #home .hero-title { font-size: clamp(2.6rem, 9vw, 4rem); }
+  #home .hero-left, #home .hero-right { background: rgba(18,5,15,.55); padding: 16px; border-radius: 18px; width: 100%; }
+  #home .hero-actions { gap: 10px; }
+  #home .hero-download, #home .hero-projects { font-size: .91rem; padding: 11px 15px; }
+  #home .hero-services { padding: 14px 10px; }
+  #home .service-name { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-download, .hero-projects { transition: none; }
+}
