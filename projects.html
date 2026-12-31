@@ -237,27 +237,28 @@
             </div>
           </div>
 
-          <!-- Project Card 6: AI-Generated Voice Detection System -->
-          <div class="project-card-expanded extra-project" data-category="ai-ml speech" data-metrics="Accuracy: 98.4% • MFCC Features: 40 • Ingestion: Base64 MP3 • Latency: 120ms" data-full-desc="A sophisticated multi-language voice classification system built with Python and Scikit-learn. Accepts Base64 encoded audio snippets, extracts Mel-Frequency Cepstral Coefficients (MFCC), spectral centroid, and zero-crossing rates to classify human vs AI-synthesized speech with structured JSON confidence breakdown.">
+          <!-- Project Card 6: VoxGuard AI -->
+          <div class="project-card-expanded extra-project" data-category="ai-ml speech" data-metrics="Wav2Vec2: 27/28 clean eligible clips (In-the-Wild) • SVM: 59/64 held-out ASVspoof clips • Noise sensitivity: 14/29" data-full-desc="Local audio deepfake detection research tool using a pretrained Wav2Vec2 model and acoustic-feature classifiers. Supports audio upload, live microphone recording, side-by-side comparison, waveform and Mel spectrogram analysis, occlusion-based explanations, PDF reports and optional SQLite history. Built with PyTorch, FastAPI, React and TypeScript. Scores are uncalibrated; performance varies with noise and language.">
             <div class="card-media-wrapper">
-              <img src="./project_voice_detection.png" alt="AI-Generated Voice Detection System">
+              <img src="./project_voice_detection.png" alt="VoxGuard AI — AI-Generated Voice Detection System">
               <span class="card-badge badge-orange">Featured ML System</span>
             </div>
             <div class="project-card-body">
               <div class="project-chips">
                 <span class="tech-chip">Python</span>
-                <span class="tech-chip">Scikit-learn</span>
-                <span class="tech-chip">Signal Processing</span>
+                <span class="tech-chip">PyTorch</span>
+                <span class="tech-chip">FastAPI</span>
+                <span class="tech-chip">React</span>
               </div>
-              <h3 class="project-card-title">AI-Generated Voice Detection System</h3>
+              <h3 class="project-card-title">VoxGuard AI — AI-Generated Voice Detection System</h3>
               <p class="project-card-desc">
-                Detects AI-generated voices across languages using machine learning with real-time confidence scoring.
+                Analyzes real and AI-generated speech using Wav2Vec2, with live recording, voice comparison, audio visualizations, and PDF reports.
               </p>
               <div class="project-actions">
-                <span class="btn-action primary btn-available-soon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  Available Soon
-                </span>
+                <a href="https://github.com/abhash02/VoxGuard-AI" target="_blank" rel="noopener noreferrer" class="btn-action primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  GitHub
+                </a>
               </div>
 
             </div>
